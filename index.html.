@@ -1,4 +1,4 @@
-
+8
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,7 +82,41 @@ function generateTest() {
     "Type: " + sample.type + "<br>" +
     "Status: " + sample.status;
 }
+
+<script src="test-samples.js"></script>
+<script src="report-generator.js"></script>
+
+<script>
+function generateTest() {
+  const samples = getTestSamples();
+
+  const content = JSON.stringify(
+    generateTestReport(),
+    null,
+    2
+  );
+
+  const blob = new Blob([content], {
+    type: "application/json"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "RansomGuard-Test-Samples.json";
+  link.click();
+
+  URL.revokeObjectURL(url);
+
+  document.getElementById("result").innerHTML =
+    "<strong>Test samples generated!</strong><br>" +
+    "Total samples: " + samples.length +
+    "<br>Type: Safe simulation" +
+    "<br>Files are ready for examination.";
+}
 </script>
+
 
 </body>
 </html>
