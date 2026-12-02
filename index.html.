@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RansomGuard Test Simulator</title>
+  <style>
+    body {
+      background: #101827;
+      color: #edf4ff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+    .container {
+      max-width: 650px;
+      margin: auto;
+      background: #1c2b41;
+      padding: 25px;
+      border-radius: 15px;
+    }
+    button {
+      background: #16865c;
+      color: white;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 7px;
+      cursor: pointer;
+      margin: 8px;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #101827;
+      border-radius: 8px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>RansomGuard Test Simulator</h1>
+  <p>Safe ransomware behaviour testing environment</p>
+
+  <h3>Test Centre</h3>
+  <p>Generate harmless test indicators for RansomGuard.</p>
+
+  <button onclick="generateTest()">
+    Generate Test Sample
+  </button>
+
+  <div class="result" id="result">
+    No test generated yet.
+  </div>
+</div>
+
+<script>
+function generateTest() {
+  const sample = {
+    name: "RansomGuard_Test_Sample.txt",
+    type: "Harmless simulation",
+    indicator: "Ransomware-like test marker",
+    status: "SAFE TEST FILE"
+  };
+
+  const content = JSON.stringify(sample, null, 2);
+  const blob = new Blob([content], {
+    type: "application/json"
+  });
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "RansomGuard_Test_Sample.json";
+  link.click();
+  URL.revokeObjectURL(link.href);
+
+  document.getElementById("result").innerHTML =
+    "<strong>Test sample generated successfully.</strong><br>" +
+    "Name: " + sample.name + "<br>" +
+    "Type: " + sample.type + "<br>" +
+    "Status: " + sample.status;
+}
+</script>
+
+</body>
+</html>
